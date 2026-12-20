@@ -1,0 +1,34 @@
+<symbol id="hood" viewBox="0 0 42 48">
+  <path fill-rule="evenodd" d="M22 0 31 5l6 13-1 8 4 5-9 5-3 6-7 6-8-7-8-4 3-4-8-2 5-8 1-7 5-10zm-2 9-9 11 2 10 5 5 5 3 8-11-2-9zM8 16l5-8 10-5-9 7zM34 30l-9 10 3-2zm-24-5-3 4 7 3z"/>
+  <path fill="#f3deac" d="m13 19 7 3-1 2-4-1zm16 0-3 4-4 1 1-3z"/>
+  <path d="m12 28 16-3-7 5-4 1zm-4 8 9 2 4 6zm17-30 6 6 1 6z"/>
+</symbol>
+<symbol id="fist" viewBox="0 0 50 50">
+  <path fill-rule="evenodd" d="M4 23 3 12 6 8 12 7 11 19 14 18 15 5 21 3 24 6 24 17 26 17 27 5 33 4 36 7 35 19 37 19 39 10 45 12 46 25 40 36 39 46 14 48 13 40 8 34 6 26 12 21 29 21 26 27 16 28 13 33 19 30 27 30 32 23 41 22 33 20 31 19 18 19 10 20ZM16 38l4 5 14-4-13 1zM32 29l4-3 3-2-2 4z"/>
+</symbol>
+<symbol id="heart" viewBox="0 0 50 50">
+  <path fill-rule="evenodd" d="M24 46 7 29 2 20 3 11 9 5l9-1 7 7 6-6 10-1 7 7-1 11-4 6-8 7zM5 18l3-7 8-4-6 5-5 10zm3 6 5-7-4 3zm19 17 10-14 8-8-6 4-5 6zm-5-28-3-4-6 4 6-2zm10-2 5-4-5 2zM12 30l3-6-4 4z"/>
+</symbol>
+<symbol id="sabre" viewBox="0 0 54 54">
+  <path fill-rule="evenodd" d="M17 33C27 26 43 14 49 1c1 16-9 27-27 38zm5 1C36 25 43 18 47 10c-4 10-10 15-24 26z"/>
+  <path d="m10 30 1-4 5 4 9 10 4 2-1 4-7-5-4-5zm-6 15 11-10 4 5-11 9 1 3-5-1-2-5z"/>
+  <path fill="none" stroke="currentColor" stroke-width="2.4" d="M12 30Q-3 27 5 47m16-7q13 6 5 8"/>
+</symbol>
+<symbol id="blade" viewBox="0 0 54 54">
+  <path fill-rule="evenodd" d="m17 32 27-27 8-3-3 9-27 26zM20 33l2 1L48 7z"/>
+  <path d="m11 21 5 8 9 9 8 5-9-1-6-4-9 10-1 4-6 1-1-6 5-2 9-10-4-7z"/>
+</symbol>
+<symbol id="book" viewBox="0 0 24 24">
+  <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 6Q8 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/>
+  <path d="M17 4v9l2-2 1 1V4zM5 8l5 1v1L5 9zm0 3 5 1v1l-5-1z"/>
+</symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M6 6a9 9 0 1 1-2 10l2-1c4 9 17 2 12-6q-4-6-11-1l4 4-9-1 1-9z"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24">
+  <path fill="none" stroke="currentColor" stroke-width="1.6" d="m2 9 10-6 10 6-10 6zM2 12.5l10 6 10-6M2 16l10 6 10-6"/>
+  <path d="m8 9 4-3 4 3-4 2z"/>
+</symbol>
+<symbol id="door" viewBox="0 0 24 24"><path d="M1 21V6l2-3 8-2 6 4v4h-2V6l-4-3-1 6v14zm10-2h6v2h-6zM12 12h7l-2-3 6 4-6 4 2-3h-7z"/></symbol>
+<symbol id="candle" viewBox="0 0 14 32">
+  <path class="flame" d="M8 0C11 4 15 11 8 13l1-5-3 5C0 10 7 5 8 0Z"/>
+  <path fill-rule="evenodd" d="M6 13h1v3h5l-1 13 3 2H0l3-3-1-13 4 1ZM4 18v10l1-9zm4 0 1 6 1-6z"/>
+</symbol>

@@ -1,0 +1,235 @@
+/* Wyprawa — copperplate frontispiece, chapter prints and inventory */
+body[data-place=cover] .stage{display:none}
+.page{--u:min(1vw,1.42svh,16px);text-align:center;position:relative;width:100%;margin:auto}
+.page h1{font-size:clamp(39px,6.7svh,88px);line-height:1.04;margin:.07em auto .15em}
+.page .eyebrow{font-size:clamp(13px,1.85svh,20px)}
+.page p{text-wrap:balance}
+.cover{min-height:100dvh;display:grid;align-items:center;overflow:hidden}
+.coverArt,#ash{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.coverArt{background:no-repeat 70% 50%;background-size:cover}
+.selection{position:relative;width:45%;margin-left:3.3%;padding:4vh 0}
+.selection h1{font:700 clamp(46px,min(7.86vw,13.3svh),184px)/1 var(--title);color:#ffe5af;letter-spacing:-.035em;margin:0 auto .32em;white-space:nowrap;text-shadow:0 .06em #541209,0 0 .28em #000}
+.selection .eyebrow{margin-bottom:3.4svh;letter-spacing:.28em;color:#e6ac58}
+.qScroll,.qBones,.binding{display:grid;align-items:center;justify-items:center;position:relative;isolation:isolate;width:min(34vw,51svh,510px);aspect-ratio:4.65;margin:0 auto;font:700 clamp(24px,4.7svh,51px)/1 var(--title)}
+.qScroll{color:#230c00}
+.qScroll:before,.qBones:before,.binding:before{content:'';position:absolute;inset:0;background-size:100% 400%;background-position:0 0;background-repeat:no-repeat;z-index:-1}
+.qBones:before,.binding:before{background-position:0 33.3333%}
+.qScroll>span,.qBones>span,.binding>span{padding-bottom:.13em}
+.modeChoice{margin:0 auto 2.8svh}
+.modeChoice p,.muted,.footnote{color:var(--dim);font:600 clamp(16px,min(1.7vw,2.7svh),26px)/1.2 var(--book)}
+.modeChoice p{margin-top:.22em;text-shadow:0 1px 5px #000}
+.tinyTools,.qLinks{display:flex;align-items:center;justify-content:center;gap:2em}
+.tinyTools{margin:3.6svh 0 0}
+.smallLink{display:inline-flex;align-items:center;gap:.45em;font:600 clamp(16px,2.45svh,24px)/1.14 var(--book);color:var(--dim);min-height:42px}
+.smallLink .crest{width:1.85em}
+.qLinks>div{display:flex;align-items:center;gap:1em}
+.qGear{justify-content:center;min-width:36px}
+.saved .qScroll>span{font-size:.87em}
+.smallScene,.chapterScene,.merchant{position:relative;width:min(72vw,111svh,1230px);margin:0 auto;padding:1svh 0 2.5svh}
+.qLinks{justify-content:space-between;margin:0 auto;width:95%;position:relative;z-index:1}
+.vignette{width:100%;max-width:100svh;aspect-ratio:4.2;margin:0 auto 1.65svh;background-size:100% 420%;background-repeat:no-repeat;mask-image:linear-gradient(transparent 0%,black 7% 89%,transparent)}
+.v0{background-position:center 1%}.v1{background-position:center 33%}.v2{background-position:center 64.8%}.v3{background-position:center 98.6%}
+.voice,.smallScene p,.inscription{font:600 clamp(17px,2.62svh,28px)/1.18 var(--book);color:var(--dim)}
+.voice,.smallScene .voice{max-width:39em;margin:0 auto;color:#edd5ae}
+.pickTitle{display:flex;align-items:center;justify-content:center;gap:1em;font:600 clamp(20px,3.55svh,37px)/1 var(--book);color:var(--gold);margin:2.55svh 0 1.5svh}
+.pickTitle:before,.pickTitle:after,#questHUD:before,#questHUD:after{content:'';flex:1;background:linear-gradient(90deg,transparent 0%,#8d5925 75%,#c9974a);height:1px}
+.pickTitle:after,#questHUD:after{transform:rotate(180deg)}
+.relicChoices{display:grid;grid-template-columns:repeat(3,1fr);margin:0 auto}
+.relicOption{padding:.9svh 1.12em;display:flex;flex-direction:column;align-items:center;position:relative;isolation:isolate}
+.relicOption+.relicOption:after{content:'';position:absolute;left:0;top:8%;bottom:4%;width:1px;background:linear-gradient(transparent,#95612c,transparent)}
+.relicImage{display:inline-block;width:1em;aspect-ratio:1;flex:none;background-size:400% 200%;background-repeat:no-repeat;vertical-align:middle;mix-blend-mode:screen}
+.relicOption .relicImage{width:clamp(85px,min(13vw,17svh),208px)}
+.inscription{display:block;color:var(--dim);font-size:clamp(16px,2.31svh,25px);text-wrap:balance}
+.inscription b{display:block;color:var(--ink);font:600 clamp(20px,min(2.42vw,3.65svh),42px)/1.12 var(--book);letter-spacing:-.025em;margin:.2em 0}
+.relicOption .inscription{padding-bottom:1.55svh}
+.binding{margin:auto auto 0;width:min(100%,24svh);font-size:clamp(19px,3.08svh,34px);aspect-ratio:4.3}
+.footnote{margin-top:2.3svh;font:600 clamp(14px,2.1svh,21px)/1.15 var(--ui)}
+.page .muted,.footnote{color:#c6a579}
+.merchant,.smallScene{width:min(68vw,91svh,1100px)}
+.merchant .vignette{width:min(100%,74svh)}
+.shopStatus{margin:2svh auto 1.1svh;font:600 clamp(16px,2.68svh,28px)/1.2 var(--ui);color:var(--gold)}
+.qCoin{display:inline-grid;place-items:center;vertical-align:-.16em;height:1.09em;width:1.09em;background:#ebb158;border:1px solid #6f3806;outline:1px solid #ffc250;border-radius:50%;color:#512400;transform:rotate(-12deg)}
+.qCoin svg{font-size:.77em}
+.wares,.qList{margin:1svh auto 1.8svh;width:min(100%,73svh);border-bottom:1px solid #6c461e}
+.ware,.qList button{width:100%;display:flex;align-items:center;padding:1svh 1em;text-align:left;gap:1em;border-top:1px solid #6c461e;justify-content:space-between}
+.ware>.crest,.ware>.relicImage{width:7svh}
+.ware .inscription{flex:1;text-wrap:pretty;font-size:clamp(15px,2.18svh,25px)}
+.ware .inscription b{font-size:1.28em;margin:.02em 0 .08em}
+.price{font:600 clamp(18px,2.8svh,30px)/1 var(--ui);color:var(--gold);text-align:right}
+.price small{display:block;font-size:.73em;padding-top:.27em}
+.ware:disabled{filter:saturate(.38);opacity:.69}
+.smallScene .qScroll,.merchant .qScroll{font-size:clamp(22px,3.78svh,39px);width:min(100%,43svh,430px)}
+.smallScene>.crest{width:13svh}
+.smallScene>.eyebrow{margin:1svh auto}
+.smallScene p{margin:1.8svh auto}
+.qList{max-width:510px;margin:3.4svh auto}
+.qList button{padding:1.6svh 1em;font-size:clamp(18px,3svh,30px)}
+.qList b,.bossLesson b{color:var(--gold)}
+.setup .qScroll,.finale .qScroll{margin-top:3svh}
+.bossLesson{border-block:1px solid #6c461e;padding:.55svh 1em;margin:3svh auto;width:min(92%,35em)}
+.bossLesson p{line-height:1.29;color:var(--ink)}
+.endRelics .relicImage{width:min(12svh,23vw)}
+.showRelic .relicImage{width:112px}
+#questHUD{display:flex;align-items:center;justify-content:center;gap:calc(1.65 * var(--u));margin:0 3.3% calc(1.2 * var(--u));color:var(--gold);font:600 max(14px,calc(var(--u)*1.51))/1 var(--ui)}
+.qSlot,.purse{display:inline-flex;align-items:center;gap:.37em}
+.purse .qCoin{margin-right:.15em}
+.qSlot{color:var(--ink);min-height:33px}
+.qSlot .relicImage{width:max(31px,calc(3.92 * var(--u)))}
+[data-mode=quest] .summary{margin-bottom:calc(var(--u)*.5)}
+[data-mode=quest] .actions{margin-top:calc(1.2 * var(--u))}
+.isRoyal #tracker,.king .cta{color:var(--gold)}
+.royalHP{display:block;position:absolute;bottom:2%;left:10%;width:80%;background:linear-gradient(90deg,#ff3216 var(--health),#47110c var(--health));height:3.2%;border:1px solid #d19552;box-shadow:0 1px 4px 2px #000;clip-path:polygon(0 50%,4% 0,96% 0,100% 50%,96% 100%,4% 100%)}
+.king.hit .cta{color:var(--dim)}
+.king.wrath .etch{filter:sepia(.4) saturate(2.25) hue-rotate(-19deg)}
+.king .result strong{color:#ff8266}
+.pick.swap .cta{color:var(--gold)}
+@media(hover:hover){
+ .qScroll:hover:before,.qBones:hover:before,.relicOption:hover .binding:before,.relicOption:hover .relicImage,.qSlot:hover .relicImage{filter:brightness(1.32)}
+ .smallLink:hover,.qBones:hover,.relicOption:hover b,.qSlot:hover,.relicOption:hover .binding{color:var(--gold)}
+ .ware:enabled:hover,.qList button:hover{background:#eeb66113}
+}
+@media(min-width:761px){
+ .chapterScene .vignette{max-width:86svh;margin-bottom:1svh}
+ .chapterScene .voice{font-size:clamp(16px,2.52svh,27px);max-width:43em}
+ .chapterScene .footnote{margin-top:1.4svh}
+ .chapterScene .pickTitle{margin:2.05svh 0 1.15svh}
+ .chapterScene .relicOption .relicImage{width:clamp(78px,min(13vw,16svh),208px)}
+ [data-mode=quest] .shell{width:min(80.4vw,121svh,1480px);--u:min(.804vw,1.21svh,14.8px);padding:1.7svh 0}
+}
+@media(min-aspect-ratio:2/1){
+ .coverArt{background-size:auto 100%;background-position:right center}
+ .selection{margin-left:7%}
+}
+
+@media(max-aspect-ratio:6/5){
+ .cover{display:flex;flex-direction:column;justify-content:center}
+ .coverArt,#ash{height:clamp(280px,49dvh,85vw);position:relative;background-size:auto 100%;background-position:right center;mask-image:linear-gradient(black 78%,transparent);flex:none}
+ #ash{position:absolute}
+ .selection{width:100%;margin:-5.5svh 0 0;padding:0 10px 2svh}
+ .selection h1{font-size:min(15.6vw,9.3svh);margin-bottom:1.75svh}
+ .selection .eyebrow{margin-bottom:2.4svh}
+ .selection .qScroll,.qBones{width:min(86vw,40svh);font-size:min(7vw,3.8svh)}
+ .modeChoice{margin-bottom:1.65svh}.tinyTools{margin:2svh 0 0}
+ .modeChoice p{font-size:clamp(15px,2.1svh,23px)}
+}
+@media(max-width:760px){
+ .smallScene,.chapterScene,.merchant{width:min(95vw,570px);padding:4px 0 12px}
+ .page h1{font-size:clamp(36px,5.6svh,54px)}
+ .selection h1{font-size:min(15.6vw,9.3svh)}
+ .qLinks{min-height:36px}
+ .smallLink{font-size:16px;min-height:40px}
+ .smallLink .crest{width:27px}
+ .tinyTools{gap:1.4em}
+ .vignette{margin-bottom:1.2svh}
+ .voice,.smallScene .voice{font-size:clamp(16px,2.18svh,21px);padding:0 8px}
+ .pickTitle{margin:2svh 0 .45svh;font-size:clamp(20px,3.1svh,27px);gap:.65em}
+ .relicChoices{display:block}
+ .relicOption{display:grid;grid-template-columns:auto 1fr auto;width:100%;padding:1.35svh 3px;text-align:left;gap:7px}
+ .relicOption+.relicOption:after{top:0;left:8%;width:84%;height:1px;background:linear-gradient(90deg,transparent,#95612c,transparent)}
+ .relicOption .relicImage{width:clamp(57px,min(22vw,11.8svh),114px)}
+ .relicOption .inscription{padding:0;font-size:clamp(15px,2.04svh,20px);line-height:1.11;text-wrap:pretty}
+ .relicOption .inscription b{margin:0 0 .14em;font-size:clamp(18px,2.63svh,26px)}
+ .binding{margin:auto;width:auto;font:600 16px/1 var(--ui);color:var(--gold);padding-right:3px;aspect-ratio:auto}
+ .binding:before{display:none}.binding>span:after{content:" ›"}
+ .footnote{margin:1svh auto 0;font-size:15px}
+ .ware{gap:10px;padding:1.33svh 3px}
+ .ware>.crest,.ware>.relicImage{width:min(15vw,8svh)}
+ .ware .inscription{font-size:15px}
+ .shopStatus{font-size:min(4.35vw,19px)}
+ .price{font-size:18px}.price small{max-width:66px}
+ .smallScene .qScroll,.merchant .qScroll{font-size:clamp(22px,6.45vw,32px);width:min(87vw,360px)}
+ .smallScene p,.bossLesson p{font-size:17px}
+ .bossLesson{padding:0 4px;margin:2.1svh auto}
+ [data-mode=quest] .shell{width:min(95vw,max(259px,calc(56svh - 166px)),443px);padding:5px 0}
+ [data-mode=quest] .location #chapter{font-size:11px;letter-spacing:.1em}
+ [data-mode=quest] .location h1{font-size:clamp(23px,3.45svh,31px)}
+ [data-mode=quest] .location .eyebrow:before,[data-mode=quest] .location .eyebrow:after{display:none}
+ [data-mode=quest] .pick .title{font-size:min(4.8vw,2.24svh,21px)}
+ [data-mode=quest] .pick .title.long{font-size:min(4.25vw,1.92svh,18px)}
+ [data-mode=quest] .pick .result{font-size:clamp(12px,1.61svh,15px)}
+ [data-mode=quest] #row{row-gap:6px}
+ #questHUD{margin:2px auto 4px;gap:9px;font-size:13px}
+ .qSlot .relicImage{width:clamp(25px,3.8svh,37px)}
+ .qSlot{gap:2px}
+}
+@media(max-width:760px) and (max-height:765px){
+ [data-mode=quest] .shell{width:min(95vw,max(265px,calc(56svh - 147px)))}
+ [data-mode=quest] .pick .title{font-size:15.5px}
+ [data-mode=quest] .pick .title.long{font-size:13.6px}
+ [data-mode=quest] .pick .result{font-size:12px}
+ [data-mode=quest] .pick .cta{font-size:12.5px}
+ #questHUD{gap:6px;font-size:12px;margin:0 auto 2px}
+ .qSlot .relicImage{width:24px}.qSlot{min-height:30px}
+ [data-mode=quest] .location h1{font-size:22px}
+}
+@media(max-width:760px) and (orientation:landscape){
+ .selection h1{font-size:8vw}.selection .qScroll,.qBones{font-size:3.5vw;width:39vw}
+ .selection .tinyTools{gap:12px}.selection .smallLink{font-size:14px}
+ .modeChoice p{font-size:14px}
+}
+
+@media(min-aspect-ratio:6/5) and (max-aspect-ratio:17/10){
+ .coverArt{background-position:49% 50%;mask-image:linear-gradient(90deg,transparent 31%,black 47%)}
+ .selection{margin-left:1.75%}
+}
+@media(min-width:560px) and (max-height:540px) and (orientation:landscape){
+ .coverArt{background-size:cover;background-position:60% 50%;mask-image:linear-gradient(90deg,transparent 27%,black 45%)}
+ .selection{padding:10px 0}
+ .selection h1{font-size:min(7.8vw,13svh)}
+ .selection .qScroll,.selection .qBones{width:min(35vw,64svh);font-size:min(6svh,3.8vw)}
+ .selection .tinyTools{gap:1em}.modeChoice p{font-size:14px}
+ .chapterScene,.smallScene,.merchant{width:min(81vw,180svh);padding:4px 0}
+ .page .qLinks{position:absolute;top:3%;left:0;width:100%}
+ .qLinks>div{gap:.4em}.qLinks .smallLink{font-size:14px}
+ .page .vignette{width:44%;margin-bottom:1svh}
+ .page .eyebrow{font-size:11px}
+ .page:not(.cover) h1{font-size:clamp(23px,7.8svh,35px)}
+ .page .voice,.smallScene p,.chapterScene .voice{font-size:14px}
+ .pickTitle,.chapterScene .pickTitle{margin:1.4svh 0 .45svh;font-size:18px}
+ .relicChoices{display:grid}
+ .relicOption{display:flex;gap:0;align-items:center;text-align:center;padding:0 6px}
+ .relicOption+.relicOption:after{top:0;bottom:0;left:0;width:1px;height:auto;background:linear-gradient(transparent,#95612c,transparent)}
+ .chapterScene .relicOption .relicImage{width:16svh}
+ .relicOption .inscription{padding-bottom:1svh;text-wrap:balance;font-size:14px;line-height:1.1}
+ .relicOption .inscription b{font-size:17px}
+ .binding{font-size:17px;aspect-ratio:4.3;width:30svh;margin:auto auto 0;padding-right:0}
+ .binding:before{display:block}.binding>span:after{content:''}
+ .footnote{font-size:13px}
+ .wares{width:90%;margin:1svh auto}
+ .ware{padding:1svh 8px;gap:9px}
+ .ware .inscription,.shopStatus{font-size:14px}
+ .ware .price{font-size:15px}
+ .ware>.crest,.ware>.relicImage{width:9svh}
+ .shopStatus{margin:1.3svh 0}
+ .merchant .qScroll,.smallScene .qScroll{font-size:19px;width:53svh}
+ [data-mode=quest] .shell{width:min(82vw,146svh);--u:min(.82vw,1.46svh);padding:2px 0}
+ [data-mode=quest] .summary{grid-template-columns:1fr 1.4fr 1fr;gap:0;margin:0;padding:0}
+ [data-mode=quest] .location{grid-area:1/2;display:block}
+ [data-mode=quest] .location #chapter{font-size:10px}
+ [data-mode=quest] .location h1{font-size:22px}
+ [data-mode=quest] .life{grid-area:1/1}
+ [data-mode=quest] .equipment{grid-area:1/3}
+ [data-mode=quest] .life .crest,[data-mode=quest] .equipment .crest{width:9.6svh}
+ [data-mode=quest] #weapon{font-size:14px}
+ [data-mode=quest] .detail{font-size:11px;margin:0;max-width:125px}
+ [data-mode=quest] .progress{gap:7px}
+ [data-mode=quest] #tracker,[data-mode=quest] .howmany{font-size:11px}
+ [data-mode=quest] #candles{font-size:15px}
+ #questHUD{font-size:12px;margin:0 0 2px}
+ .qSlot .relicImage{width:24px}.qSlot{min-height:25px}
+ [data-mode=quest] #row{grid-template-columns:repeat(4,1fr)}
+ [data-mode=quest] .pick .title{font-size:clamp(12px,3.6svh,17px)}
+ [data-mode=quest] .pick .title.long{font-size:clamp(11px,3.35svh,16px)}
+ [data-mode=quest] .pick .result{font-size:11px;margin:0 0 1px}
+ [data-mode=quest] .pick .cta{font-size:12px}
+ [data-mode=quest] .actions{grid-template-columns:auto 1fr auto;gap:5px;padding:3px 0 0;margin-top:3px}
+ [data-mode=quest] .mentor{grid-area:auto;min-height:31px}
+ [data-mode=quest] .mentor .crest{width:28px}
+ [data-mode=quest] #advice{font-size:13px;line-height:1.06}
+ [data-mode=quest] nav{gap:1px}
+ [data-mode=quest] .tool{width:auto;min-width:26px;font-size:14px;min-height:28px}
+ [data-mode=quest] .tool .crest{width:25px}
+ [data-mode=quest] .escape{grid-area:auto}
+}
+
+

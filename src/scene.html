@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100e0d">
+<title>Łotr z Lochu — Wyprawa i Klasyk</title>
+<meta name="description" content="Cztery karty, trzy ruchy. Zbierz relikty, przetrwaj 12 komnat i rozbij koronę Czarnego Króla albo zmierz się z klasyczną talią 44 kart.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Łotr z Lochu">
+<meta property="og:description" content="Cztery karty, trzy ruchy. Przejdź 12 komnat i pokonaj Czarnego Króla. Zagraj solo w przeglądarce.">
+<meta property="og:url" content="https://lotr-z-lochu.vercel.app/">
+<meta property="og:image" content="https://lotr-z-lochu.vercel.app/podglad.jpg">
+<meta property="og:image:alt" content="Łotr z Lochu — wybór jednego z trzech reliktów w Zalanej krypcie">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/*FONTS*/
+/*LESSON*/
+/*ART*/
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
+<!--ICONS-->
+<symbol id="flower" viewBox="0 0 42 46">
+ <path d="M21 0q1 7 7 12l-7 12-6-12zm0 28c10-21 25-18 17-4l-3-7q-6 1-12 11 11-7 15 0-5-3-15 4l-1 7 4 2-5 5-5-5 4-2-1-7Q8 25 4 28q4-7 15 0Q12 17 7 17l-3 7C-4 10 11 7 21 28Z"/>
+</symbol>
+<symbol id="corner" viewBox="0 0 118 118">
+ <path fill-rule="evenodd" d="M2 41V2h39l8 3 35-2 34 2-49 2-24-1-5 3H9v31l-3 5 1 24-2 49-2-34 2-35zM15 15h15L15 30zm1 22 21-21 23 1-19 2-18 15-6 26zm13 3q22-23 32-16-9 0-11 13-7-10-21 3zm11-11q-23 22-16 32 0-9 13-11-10-7 3-21zM57 7l7 3-7 3-7-3zM7 57l3-7 3 7-3 7z"/>
+ <path d="M35 42Q22 75 13 70q13 13 22-28m7-7Q75 22 70 13q13 13-28 22M8 81l9-10-4 11-5 6zm73-73-10 9 11-4 6-5zM29 29l8 6-2 7 7-7-7 2z"/>
+</symbol>
+<symbol id="knob" viewBox="0 0 30 30">
+ <path d="M14 1 17 1 18 5 23 7 27 6 29 10 25 13 25 17 29 21 26 25 22 23 18 25 17 29 12 29 11 25 7 23 3 25 1 21 5 17 5 13 1 10 3 6 7 7 11 5ZM15 8a7 7 0 1 0 0 14 7 7 0 1 0 0-14M15 11l4 4-4 4-4-4Z" fill-rule="evenodd"/>
+</symbol>
+<symbol id="vol" viewBox="0 0 25 25"><path d="M2 9h5l7-6v19l-7-6H2z"/><path d="M17 8q5 5 0 9m3-12q8 8 0 15" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="mute" viewBox="0 0 25 25"><path d="M2 9h5l7-6v19l-7-6H2z"/><path d="m17 9 7 7m-7 0 7-7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m3 1 9 9 10-9 1 2-9 9 9 9-2 2-9-9-9 9-2-2 9-9L1 3Z"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 1C9 7 4 10 4 15a8 8 0 0 0 16 0c0-5-6-10-8-14zm-5 13q0 5 6 6-7 1-6-6z" fill-rule="evenodd"/></symbol>
+<symbol id="crown" viewBox="0 0 40 40"><path d="M5 31 1 9l10 10 9-15 9 15 10-10-5 22zm1 2h28v3H6zM20 17l-4 6 4 5 4-5z" fill-rule="evenodd"/></symbol>
+</svg>
+<div class="stage" aria-hidden="true"><canvas id="torches"></canvas></div>
+<main id="journey" hidden></main>
+<main class="shell" hidden>
+<section class="summary" aria-label="Stan wyprawy">
+  <div class="life" id="life">
+    <span class="crest emblem0" aria-hidden="true"></span>
+    <div><div class="hp"><span id="hp">20</span><span class="max">/ 20</span><span class="hpname">zdrowia</span></div><div class="slashes" id="slashes" aria-hidden="true"></div></div>
+  </div>
+  <div class="location"><div class="eyebrow" id="chapter"></div><h1 id="goal"></h1><div class="progress"><div id="tracker"></div><div class="howmany"><span id="candles" aria-hidden="true"></span><span id="moves"></span></div></div></div>
+  <button class="equipment" id="weaponHelp" aria-label="Jak działa broń?">
+    <span id="gear" class="crest emblem1" aria-hidden="true"></span>
+    <span><span id="weapon"></span><span class="detail" id="detail"></span></span>
+  </button>
+</section>
+<div id="questHUD" hidden></div>
+<section id="row" aria-label="Karty w komnacie"></section>
+<div class="actions">
+  <nav aria-label="Opcje">
+    <button class="tool" id="settings" title="Menu gry" aria-label="Menu gry"><span class="crest emblem6" aria-hidden="true"></span></button>
+    <button class="tool" id="rules" aria-label="Jak grać" title="Jak grać"><span class="crest emblem5" aria-hidden="true"></span></button>
+    <button class="tool" id="audio" aria-label="Włącz dźwięk"><svg aria-hidden="true"><use href="#mute"/></svg></button>
+  </nav>
+  <div class="mentor"><span class="crest emblem4" aria-hidden="true"></span><div id="advice" aria-live="polite"></div></div>
+  <button class="tool escape" id="escape"></button>
+</div>
+<div class="sr" id="message" aria-live="polite"></div>
+</main>
+<dialog id="modal" aria-labelledby="modal-heading"></dialog>
+<script>
+/*GAME*/
+</script>
+</body></html>
