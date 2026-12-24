@@ -8,6 +8,12 @@ Przeglądarka zapisuje oba tryby osobno. Żeby kontynuować grę, wróć pod ten
 
 ![Wybór reliktu w Zalanej krypcie](podglad.jpg)
 
+## Language / Język
+
+English and Polish are included in the offline HTML. The browser's primary language selects Polish for pl, otherwise English. The language selector on the cover and in settings can override the automatic choice; both game saves remain intact.
+
+Gra zawiera pełną wersję polską i angielską. Polski język przeglądarki wybiera PL, pozostałe języki wybierają EN. Ręczny wybór jest zapamiętywany, zapis obu trybów pozostaje bez zmian.
+
 ## Pierwsza komnata
 
 Masz 20 punktów zdrowia. Zagraj trzy z czterech kart. Pozostała przejdzie do kolejnej komnaty. Kliknij lub dotknij karty, żeby ją zagrać.
@@ -37,6 +43,7 @@ Do zbudowania gry wystarczy Node.js. W głównym katalogu repozytorium wykonaj p
 ```
 node src/test-run.cjs
 node src/test-expedition.cjs
+node src/test-i18n.cjs
 node src/build.cjs
 ```
 

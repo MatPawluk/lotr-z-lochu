@@ -293,7 +293,7 @@ async function playDuel(button, card, effect, hero, enemies, bare, attack, hurt)
     const alpha=win?sat((age-322)/94):open*(fallen?1-sat((age-146)/122):1);
     c.save();c.translate(x,y);
     c.globalAlpha=alpha*sat((END-ms)/140);
-    const text=win?'Zwycięstwo':'−'+Math.abs(effect.kingDamage||0);
+    const text=win?tr('Zwycięstwo'):'−'+Math.abs(effect.kingDamage||0);
     c.font=win?'700 '+size+'px "Grenze Gotisch",serif':'600 '+size+'px "Barlow Semi Condensed",sans-serif';
     c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
     c.strokeStyle=ink;c.lineWidth=size*.14;c.fillStyle=win?bone:brass;
@@ -367,7 +367,7 @@ async function playDuel(button, card, effect, hero, enemies, bare, attack, hurt)
     c.fillStyle=loss?'#ff6847':bone; c.strokeStyle=ink;
     c.font=loss?'600 62px "Barlow Semi Condensed",sans-serif':'700 48px "Grenze Gotisch",serif';
     c.textAlign='center'; c.textBaseline='middle';
-    const text=loss?'−'+loss:'Bez obrażeń';
+    const text=loss?'−'+loss:tr('Bez obrażeń');
     c.lineJoin='round'; c.lineWidth=7;
     c.strokeText(text,loss?-23:0,0); c.fillText(text,loss?-23:0,0);
     if(loss) {

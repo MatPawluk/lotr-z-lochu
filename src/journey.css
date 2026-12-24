@@ -233,3 +233,12 @@ body[data-place=cover] .stage{display:none}
 }
 
 
+
+/* Compact bilingual selector. The board and artwork remain unchanged. */
+.localePicker{display:flex;align-items:center;justify-content:center;gap:.55rem;width:max-content;max-width:95%;margin:1rem auto 0;color:var(--dim);font:600 clamp(14px,1.8svh,18px)/1.2 var(--ui)}
+.localePicker select{font:inherit;color:#ffe5af;background:#22180f;border:1px solid #8a653d;border-radius:4px;padding:.42rem .65rem;min-height:36px;max-width:75vw;cursor:pointer}
+.localePicker select:focus-visible{outline:2px solid #e8ad60;outline-offset:3px}
+.setup .localePicker{margin:1rem auto}
+@media(max-width:760px){.localePicker{margin:.65rem auto 0}.localePicker select{min-height:42px}}
+html[lang=en] .selection h1{font-size:clamp(38px,min(7.1vw,12svh),164px)}
+@media(max-width:760px){html[lang=en] .selection h1{font-size:clamp(38px,11vw,65px)}}

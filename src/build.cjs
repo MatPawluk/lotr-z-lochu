@@ -14,7 +14,7 @@ const art=Array.from({length:6},(_,i)=>'.art'+i+'{background-image:url("'+asset(
   '\n.stage{background-image:url("'+asset(6)+'")}\n.crest{background-image:url("'+asset(7)+'")}\n.qScroll:before,.qBones:before,.binding:before,.trim,.pick .cta:before,.content .confirm:before{background-image:url("'+asset(8)+'")}';
 const journeyArt='\n.relicImage{background-image:url("'+asset(14)+'")}\n.coverArt{background-image:url("'+asset(15)+'")}\n.vignette{background-image:url("'+asset(16)+'")}';
 const sheets=[9,10,11,12,13].map(asset);
-const js='\'use strict\';\nconst inks='+JSON.stringify(sheets)+'.map(src=>{let im=new Image();im.src=src;return im});\n'+['run','expedition','sound','combat','monster','living','duel','torch','regalia','play','journey'].map(n=>read(path.join(__dirname,n+'.js'))).join('\n;\n');
+const js='\'use strict\';\nconst inks='+JSON.stringify(sheets)+'.map(src=>{let im=new Image();im.src=src;return im});\n'+['i18n','run','expedition','sound','combat','monster','living','duel','torch','regalia','play','journey'].map(n=>read(path.join(__dirname,n+'.js'))).join('\n;\n');
 new Function(js);
 const html=read(path.join(__dirname,'scene.html')).replace('/*FONTS*/',()=>css)
   .replace('/*LESSON*/',()=>['lesson','print','journey'].map(n=>read(path.join(__dirname,n+'.css'))).join('\n'))

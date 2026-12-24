@@ -1,12 +1,13 @@
+const tr=typeof window!=='undefined'&&typeof window.gameTranslate==='function'?window.gameTranslate:text=>text;
 function createRun(training = false, savedOrder = null) {
   const names = {
-    monster: ['Szczur z kanałów', 'Goblin złodziejaszek', 'Szkielet strażnik', 'Kultysta cienia',
-      'Wilkołak', 'Kamienny gargulec', 'Wiedźma z bagien', 'Rycerz bez głowy', 'Ogr wojenny',
-      'Wampirzy lord', 'Królowa pająków', 'Czarny król', 'Smok lochu'],
-    weapon: ['Zardzewiały sztylet', 'Krótki miecz', 'Topór wojenny', 'Srebrna szabla',
-      'Runiczny tasak', 'Smocza klinga', 'Ostrze cienia', 'Klinga mrozu', 'Królobójca'],
-    potion: ['Mały tonik', 'Ziołowy napar', 'Złoty eliksir', 'Krew feniksa', 'Eliksir odwagi',
-      'Boski nektar', 'Eliksir księżyca', 'Serce lasu', 'Nektar bogów']
+    monster: [tr('Szczur z kanałów'), tr('Goblin złodziejaszek'), tr('Szkielet strażnik'), tr('Kultysta cienia'),
+      tr('Wilkołak'), tr('Kamienny gargulec'), tr('Wiedźma z bagien'), tr('Rycerz bez głowy'), tr('Ogr wojenny'),
+      tr('Wampirzy lord'), tr('Królowa pająków'), tr('Czarny król'), tr('Smok lochu')],
+    weapon: [tr('Zardzewiały sztylet'), tr('Krótki miecz'), tr('Topór wojenny'), tr('Srebrna szabla'),
+      tr('Runiczny tasak'), tr('Smocza klinga'), tr('Ostrze cienia'), tr('Klinga mrozu'), tr('Królobójca')],
+    potion: [tr('Mały tonik'), tr('Ziołowy napar'), tr('Złoty eliksir'), tr('Krew feniksa'), tr('Eliksir odwagi'),
+      tr('Boski nektar'), tr('Eliksir księżyca'), tr('Serce lasu'), tr('Nektar bogów')]
   };
   let id = 0, fled = false;
   const card = (type, value) => ({name: names[type][value - 2], type, value, id: ++id, carried: false});
@@ -47,7 +48,7 @@ function createRun(training = false, savedOrder = null) {
     dump() {
       return {version: 1, training, order: initialOrder().slice(), moves: moves.slice()};
     },
-    get weaponName() { return run.weapon === null ? 'Gołe ręce' : names.weapon[run.weapon - 2]; },
+    get weaponName() { return run.weapon === null ? tr('Gołe ręce') : names.weapon[run.weapon - 2]; },
     get remaining() { return deck.length + unplayed().length; },
     canArm(i) {
       const c = run.cards[i];

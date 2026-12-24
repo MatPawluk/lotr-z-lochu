@@ -116,7 +116,7 @@ async function regaliaFilm(target,loss,motion) {
       c.fillStyle=gold;c.beginPath();c.moveTo(0,-.64);c.lineTo(.49,-.48);
       c.quadraticCurveTo(.41,.37,0,.62);c.fill();c.restore();
     }
-    const text=blocked?'Blok':'−'+loss;
+    const text=blocked?tr('Blok'):'−'+loss;
     const fy=blocked?size*.22:size*.16*(1-sat(hit*2));
     c.font=blocked?'700 '+size*.8+'px "Grenze Gotisch",serif':'600 '+size*1.04+'px "Barlow Semi Condensed",sans-serif';
     c.textAlign='center';c.textBaseline='middle';c.strokeStyle=ink;

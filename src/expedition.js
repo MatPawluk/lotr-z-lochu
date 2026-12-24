@@ -1,26 +1,26 @@
 // Wyprawa. All play and previews go through the same deterministic transition.
 const relicBook=[
- ['Serce wampira','Co trzeci pokonany potwór przywraca 2 punkty zdrowia.','Dar krwi'],
- ['Wytrych','Raz na piętro wymień kartę bez straty ruchu. Działa też przy tronie.','Podmiana'],
- ['Czarna świeca','Widzisz dwie następne karty. Płomień odkrywa też karty kolejnej rundy króla.','Przeczucie'],
- ['Ząb ogra','W walce pięściami otrzymujesz o 2 obrażenia mniej.','Siła'],
- ['Pas alchemika','Schowaj miksturę zamiast ją pić. Wypij ją z pasa bez straty ruchu.','Zapas'],
- ['Kościany amulet','Raz w tej wyprawie przeżyjesz śmiertelny cios z 1 punktem zdrowia.','Ocalenie'],
- ['Osełka','Pierwszy cios każdym nowym ostrzem blokuje o 2 więcej. Także na obecnej broni.','Ostrzenie'],
- ['Mieszek pasera','Od razu dostajesz 3 monety. Każdy goblin daje 2 monety zamiast jednej.','Bogactwo']
+ [tr('Serce wampira'),tr('Co trzeci pokonany potwór przywraca 2 punkty zdrowia.'),tr('Dar krwi')],
+ [tr('Wytrych'),tr('Raz na piętro wymień kartę bez straty ruchu. Działa też przy tronie.'),tr('Podmiana')],
+ [tr('Czarna świeca'),tr('Widzisz dwie następne karty. Płomień odkrywa też karty kolejnej rundy króla.'),tr('Przeczucie')],
+ [tr('Ząb ogra'),tr('W walce pięściami otrzymujesz o 2 obrażenia mniej.'),tr('Siła')],
+ [tr('Pas alchemika'),tr('Schowaj miksturę zamiast ją pić. Wypij ją z pasa bez straty ruchu.'),tr('Zapas')],
+ [tr('Kościany amulet'),tr('Raz w tej wyprawie przeżyjesz śmiertelny cios z 1 punktem zdrowia.'),tr('Ocalenie')],
+ [tr('Osełka'),tr('Pierwszy cios każdym nowym ostrzem blokuje o 2 więcej. Także na obecnej broni.'),tr('Ostrzenie')],
+ [tr('Mieszek pasera'),tr('Od razu dostajesz 3 monety. Każdy goblin daje 2 monety zamiast jednej.'),tr('Bogactwo')]
 ];
 const traitBook={
- 2:['Pościg','Jeśli zabierzesz szczura do kolejnej komnaty, jego siła wzrośnie z 2 do 4.'],
- 3:['Łup','Za pokonanie goblina dostajesz monetę. Mieszek pasera podwaja łup.'],
- 4:['Kruche kości','Pokonaj szkielet pięściami, by zachować ruch. Przy tronie każdy cios kosztuje ruch.'],
- 7:['Pancerz','Gargulec przepuszcza tylko połowę blokady broni, zaokrągloną w dół.'],
- 8:['Klątwa','Dopóki wiedźma żyje, mikstury nie leczą. Możesz je schować do pasa.'],
- 11:['Srebro','Po zabiciu wampira Srebrną szablą odzyskasz 2 punkty zdrowia, jeśli przeżyjesz cios.']
+ 2:[tr('Pościg'),tr('Jeśli zabierzesz szczura do kolejnej komnaty, jego siła wzrośnie z 2 do 4.')],
+ 3:[tr('Łup'),tr('Za pokonanie goblina dostajesz monetę. Mieszek pasera podwaja łup.')],
+ 4:[tr('Kruche kości'),tr('Pokonaj szkielet pięściami, by zachować ruch. Przy tronie każdy cios kosztuje ruch.')],
+ 7:[tr('Pancerz'),tr('Gargulec przepuszcza tylko połowę blokady broni, zaokrągloną w dół.')],
+ 8:[tr('Klątwa'),tr('Dopóki wiedźma żyje, mikstury nie leczą. Możesz je schować do pasa.')],
+ 11:[tr('Srebro'),tr('Po zabiciu wampira Srebrną szablą odzyskasz 2 punkty zdrowia, jeśli przeżyjesz cios.')]
 };
 const expeditionGoods=[
- ['Napar zielarki',2,'Odzyskaj do 6 punktów zdrowia.'],
- ['Ostrze cienia',3,'Zastąp swoją broń nową. Blokuje 8 obrażeń.'],
- ['Naprawa broni',1,'Twoja broń znowu zadziała na każdego.']
+ [tr('Napar zielarki'),2,tr('Odzyskaj do 6 punktów zdrowia.')],
+ [tr('Ostrze cienia'),3,tr('Zastąp swoją broń nową. Blokuje 8 obrażeń.')],
+ [tr('Naprawa broni'),1,tr('Twoja broń znowu zadziała na każdego.')]
 ];
 const expeditionLibrary=(()=>{
  const ref=createRun(false,Array.from({length:44},(_,i)=>i+1));
@@ -101,7 +101,7 @@ function createExpedition(seed=Math.floor(1+Math.random()*4294967294)){
  function hurt(s,n){
    s.last.loss=n;s.hp-=n;
    if(s.hp<=0){
-     if(has(s,5)&&!s.rescued){s.hp=1;s.rescued=true;s.last.revived=true;s.notes.push('Amulet ocalił ci życie.')}
+     if(has(s,5)&&!s.rescued){s.hp=1;s.rescued=true;s.last.revived=true;s.notes.push(tr('Amulet ocalił ci życie.'))}
      else{s.hp=0;s.status='dead'}
    }
  }
@@ -145,40 +145,40 @@ function createExpedition(seed=Math.floor(1+Math.random()*4294967294)){
      if(i===7)gold(s,3);
      if(i===6&&s.weapon)s.sharp=true;
      prepareFloor(s);deal(s,s.cards.find((_,j)=>!s.played.includes(j)));
-     return 'Relikt • '+relicBook[i][0]
+     return tr('Relikt • ')+relicBook[i][0]
    }
    if(act==='leave'){
      s.floor++;s.room++;
      if(s.floor===3){s.status='throne';s.deck=[];s.keys=has(s,1)?1:0}
      else offer(s);
-     return 'Dalej w głąb lochu'
+     return tr('Dalej w głąb lochu')
    }
    if(act==='buy'){
      s.bought.push(i);gold(s,-expeditionGoods[i][1]);
      if(i===0)heal(s,6);
      if(i===1)equip(s,8);
      if(i===2)equip(s,s.weapon);
-     return 'Kupiec • '+expeditionGoods[i][0]
+     return tr('Kupiec • ')+expeditionGoods[i][0]
    }
    if(act==='next'){
      if(s.status==='retaliate'){
        const n=counter(s);hurt(s,n);
        if(s.hp>0)deal(s);
-       return 'Czarny Król • '+(n?'cios':'odparty cios')
+       return tr('Czarny Król • ')+(n?tr('cios'):tr('odparty cios'))
      }
-     if(s.status==='throne'){deal(s);return 'Król wstaje z tronu'}
+     if(s.status==='throne'){deal(s);return tr('Król wstaje z tronu')}
      if(s.room%4===0){
         s.status='shop';s.bought=[];gold(s,2);
-        return 'Skarbiec • nagroda za piętro'
+        return tr('Skarbiec • nagroda za piętro')
      }
      s.room++;deal(s,s.cards.find((_,j)=>!s.played.includes(j)));
      return ''
    }
    if(act==='flee'){
      s.skipped=true;s.fled++;s.deck.push(...s.cards.map(c=>({...c,carried:false})));deal(s);
-     return 'Ucieczka bocznym przejściem'
+     return tr('Ucieczka bocznym przejściem')
    }
-   if(act==='drink'){heal(s,s.stored);s.stored=0;return 'Mikstura z pasa'}
+   if(act==='drink'){heal(s,s.stored);s.stored=0;return tr('Mikstura z pasa')}
    const c=s.cards[i];
    if(act==='swap'){
      s.keys--;
@@ -186,40 +186,40 @@ function createExpedition(seed=Math.floor(1+Math.random()*4294967294)){
      let at=s.room===13?s.deck.findIndex(x=>(x.type==='monster')===(c.type==='monster')):0;
      s.cards[i]=s.deck[at];s.deck[at]={...c,carried:false};
      if(s.room!==13)s.deck.push(s.deck.shift());
-     return 'Wytrych • '+c.name+' → '+s.cards[i].name
+     return tr('Wytrych • ')+c.name+' → '+s.cards[i].name
    }
    let text=c.name,free=false;
-   if(act==='store'){s.stored=c.value;text+=' • do pasa'}
-   else if(c.type==='weapon'){equip(s,c.value);text+=' • wyposażono'}
+   if(act==='store'){s.stored=c.value;text+=tr(' • do pasa')}
+   else if(c.type==='weapon'){equip(s,c.value);text+=tr(' • wyposażono')}
    else if(c.type==='potion'){
      if(!s.potionUsed&&!witch(s))heal(s,c.value);
      s.potionUsed=true;
-     if(!s.last.heal)text+=' • bez leczenia'
+     if(!s.last.heal)text+=tr(' • bez leczenia')
    }else if(king(s,i)){
      const n=act==='strike'?5+s.weapon:4;
      s.last.kingDamage=Math.min(s.kingHP,n);
      s.kingHP-=s.last.kingDamage;
      if(act==='strike')equip(s,null);
-     text+=' • −'+s.last.kingDamage+' z korony';
+     text+=' • −'+s.last.kingDamage+tr(' z korony');
      if(s.kingHP===0){s.status='won';s.kills++}
    }else{
      const strength=power(s,i),steel=act==='strike';
      const mitigation=steel?block(s,i):has(s,3)?2:0;
      hurt(s,Math.max(0,strength-mitigation));
      if(steel){s.ceiling=strength-1;s.sharp=false}
-     text+=steel?' • ostrze':' • pięści';
+     text+=steel?tr(' • ostrze'):tr(' • pięści');
      if(s.hp>0){
        s.kills++;
        if(c.value===4&&!steel&&s.room<13){
-          free=true;s.last.free=true;s.notes.push('Kruche kości. Zachowujesz ruch.')
+          free=true;s.last.free=true;s.notes.push(tr('Kruche kości. Zachowujesz ruch.'))
        }
-       if(c.value===3){gold(s,has(s,7)?2:1);s.notes.push('Łup goblina.')}
+       if(c.value===3){gold(s,has(s,7)?2:1);s.notes.push(tr('Łup goblina.'))}
        if(c.value===11&&steel&&s.weapon===5){
-          const n=heal(s,2);if(n)s.notes.push('Srebro • +'+n+' zdrowia.')
+          const n=heal(s,2);if(n)s.notes.push(tr('Srebro • +')+n+tr(' zdrowia.'))
        }
        if(has(s,0)){
          s.heartCount=(s.heartCount+1)%3;
-         if(!s.heartCount){const n=heal(s,2);s.notes.push(n?'Serce wampira • +'+n+' zdrowia.':'Serce wampira • pełne zdrowie.')}
+         if(!s.heartCount){const n=heal(s,2);s.notes.push(n?tr('Serce wampira • +')+n+tr(' zdrowia.'):tr('Serce wampira • pełne zdrowie.'))}
        }
      }
    }
@@ -238,8 +238,8 @@ function createExpedition(seed=Math.floor(1+Math.random()*4294967294)){
    const v=next.last;
    v.event=event;
    if(event){
-     const effect=(v.loss?' · −'+v.loss+' zdr.':'')+(v.heal?' · +'+v.heal+' zdr.':'')+(v.gold?' · '+(v.gold>0?'+':'')+v.gold+' mon.':'');
-     next.history=[(s.room===13?'Tron':s.room)+'. '+event+effect,...s.history].slice(0,160);
+     const effect=(v.loss?' · −'+v.loss+tr(' zdr.'):'')+(v.heal?' · +'+v.heal+tr(' zdr.'):'')+(v.gold?' · '+(v.gold>0?'+':'')+v.gold+tr(' mon.'):'');
+     next.history=[(s.room===13?tr('Tron'):s.room)+'. '+event+effect,...s.history].slice(0,160);
    }
    return next
  }
