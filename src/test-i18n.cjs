@@ -22,6 +22,10 @@ assert.equal(en.gameTranslate('Łotr z Lochu'),'Dungeon Rogue');
 assert.equal(pl.gameTranslate('Łotr z Lochu'),'Łotr z Lochu');
 assert.equal(en.gameTranslate('Gołe ręce'),'Bare Hands');
 assert.equal(en.gameTranslate('Blok'),'Block');
+assert(en.languagePicker().includes('data-locale="auto" aria-pressed="true"'));
+assert(boot('pl-PL','en').languagePicker().includes('data-locale="en" aria-pressed="true"'));
+assert(!en.languagePicker().includes('<select'));
+
 const plain=x=>JSON.parse(JSON.stringify(x));
 const classic=pl.api.createRun(false,Array.from({length:44},(_,i)=>i+1));
 const slot=classic.cards.findIndex(c=>c.type!=='monster');

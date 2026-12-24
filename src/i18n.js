@@ -770,11 +770,11 @@
   for(const attr of ['title','aria-label'])if(el.hasAttribute(attr))el.setAttribute(attr,t(el.getAttribute(attr)));
  }
  const hp=document.querySelector('.hpname');if(hp)hp.textContent=t(hp.textContent);
- const option=(value,label)=>'<option value="'+value+'"'+(preference===value?' selected':'')+'>'+label+'</option>';
- window.languagePicker=()=>'<label class="localePicker"><span>'+t('Język')+'</span><select data-locale aria-label="'+t('Język')+'">'+option('auto',t('Automatycznie')+' · '+languageNames[autoLanguage])+option('pl',languageNames.pl)+option('en',languageNames.en)+'</select></label>';
- document.addEventListener('change',ev=>{
-  if(!ev.target.matches('select[data-locale]'))return;
-  const next=ev.target.value;if(!['pl','en','auto'].includes(next)||next===preference)return;
+ const option=(value,label,accessibleLabel)=>'<button type="button" class="localeChoice" data-locale="'+value+'" aria-pressed="'+(preference===value)+'" aria-label="'+accessibleLabel+'"><span>'+label+'</span></button>';
+ window.languagePicker=()=>'<div class="localePicker" role="group" aria-label="'+t('Język')+'"><span class="localeCaption">'+t('Język')+'</span><div class="localeChoices">'+option('auto','Auto'+(preference==='auto'?' '+autoLanguage.toUpperCase():''),t('Automatycznie')+' · '+languageNames[autoLanguage])+option('pl',languageNames.pl,languageNames.pl)+option('en',languageNames.en,languageNames.en)+'</div></div>';
+ document.addEventListener('click',ev=>{
+  const button=ev.target.closest('button[data-locale]');if(!button)return;
+  const next=button.dataset.locale;if(!['pl','en','auto'].includes(next)||next===preference)return;
   try{if(next==='auto')localStorage.removeItem(key);else localStorage.setItem(key,next)}catch{return}
   window.location.reload();
  });
