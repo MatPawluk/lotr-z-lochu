@@ -45,7 +45,7 @@ function journeyHome(){
  journey.innerHTML='<div class="coverArt"></div><canvas id="ash" aria-hidden="true"></canvas>'+
  tr('<section class="selection"><h1>Łotr z Lochu</h1>')+marked(tr('Wybierz tryb'))+
  '<div class="modeChoice'+(saved?' saved':'')+'">'+scrollBtn('expedition',saved?tr('Wznów wyprawę'):tr('Wyprawa'))+
- '<p>'+(saved?chapter+' · '+state().hp+tr(' / 20 zdrowia'):tr('Relikty, kupiec i Czarny Król'))+'</p></div>'+
+ '<p class="demoSubtitle"><span class="demoMark">'+tr('Demo · Rozdział I')+'</span><span class="demoDescription">'+(saved?chapter+' · '+state().hp+tr(' / 20 zdrowia'):tr('Relikty, kupiec i Czarny Król'))+'</span></p></div>'+
  '<div class="modeChoice">'+actBtn('classic',tr('<span>Klasyczny</span>'),'qBones')+
  '<p>'+(canResume?tr('Wznów · Komnata ')+num(r.roomNo)+' · '+r.hp+tr(' / 20 zdrowia'):tr('Jedna talia · 44 karty'))+'</p></div>'+
  '<div class="originTeaser">'+actBtn('origin','<span class="originLabel">'+tr('Inspiracja: Scoundrel (2011)')+'</span><span class="originRule">'+tr('Cztery karty. Trzy wybory. Jedno życie.')+'</span><span class="originAuthors">'+tr('Zach Gage i Kurt Bieg')+' <span aria-hidden="true">·</span> <span class="originMore">'+tr('Poznaj pierwowzór')+' ›</span></span>','originLink')+'</div>'+
@@ -170,10 +170,10 @@ function thronePage(){
 function finalPage(){
  const s=state(),won=s.status==='won';
  const score=s.kills+tr(' pokonanych &nbsp; · &nbsp; ')+s.tally+tr(' zagranych kart');
- journey.innerHTML='<section class="smallScene finale">'+panorama(won?0:3)+marked(won?tr('Wyprawa zakończona'):tr('Wyprawa przerwana'))+
+ journey.innerHTML='<section class="smallScene finale">'+panorama(won?0:3)+marked(won?tr('Koniec dema · Rozdział I'):tr('Wyprawa przerwana'))+
  '<h1>'+(won?tr('Cena korony'):tr('Loch zwycięża'))+'</h1><p class="voice">'+(won?tr('Złoto wystarczyło na dwa miejsca w łodzi. Brat zapytał, co ukradłem. „Jutro” — powiedziałem.'):s.room===13?tr('Czarnemu Królowi zostało ')+s.kingHP+tr(' pkt zdrowia.'):floors[s.floor]+tr(' · Komnata ')+num(s.room))+'</p>'+
  '<div class="endRelics">'+s.relics.map(i=>relicImage(i)).join('')+'</div><p>'+score+'</p>'+
- (won?'':tr('<p class="muted">Ostatni cios · ')+s.last.event+' (−'+s.last.loss+')</p>')+
+ (won?'<p class="demoEnding">'+tr('Pierwszy rozdział dobiegł końca. Co czeka dalej w głębi lochu? Dziękujemy za grę w demo.')+'</p>':tr('<p class="muted">Ostatni cios · ')+s.last.event+' (−'+s.last.loss+')</p>')+
  scrollBtn('restart',tr('Zagraj ponownie'))+'<div class="tinyTools">'+actBtn('history',tr('Przebieg wyprawy'),'smallLink')+actBtn('home',tr('Wybór trybu'),'smallLink')+'</div></section>'
 }
 function renderQuest(entry=false){

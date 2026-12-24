@@ -1,6 +1,9 @@
 
 (function(){
  const EN={
+  "Demo · Rozdział I": "Demo · Chapter I",
+  "Koniec dema · Rozdział I": "End of demo · Chapter I",
+  "Pierwszy rozdział dobiegł końca. Co czeka dalej w głębi lochu? Dziękujemy za grę w demo.": "The first chapter ends here. What awaits deeper in the dungeon? Thank you for playing the demo.",
   "Inspiracja: Scoundrel (2011)": "Inspired by Scoundrel (2011)",
   "Zach Gage i Kurt Bieg": "Zach Gage & Kurt Bieg",
   "Cztery karty. Trzy wybory. Jedno życie.": "Four cards. Three choices. One life.",
