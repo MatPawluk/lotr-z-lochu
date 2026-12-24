@@ -48,9 +48,27 @@ function journeyHome(){
  '<p>'+(saved?chapter+' · '+state().hp+tr(' / 20 zdrowia'):tr('Relikty, kupiec i Czarny Król'))+'</p></div>'+
  '<div class="modeChoice">'+actBtn('classic',tr('<span>Klasyczny</span>'),'qBones')+
  '<p>'+(canResume?tr('Wznów · Komnata ')+num(r.roomNo)+' · '+r.hp+tr(' / 20 zdrowia'):tr('Jedna talia · 44 karty'))+'</p></div>'+
+ '<div class="originTeaser">'+actBtn('origin','<span class="originLabel">'+tr('Inspiracja: Scoundrel (2011)')+'</span><span class="originRule">'+tr('Cztery karty. Trzy wybory. Jedno życie.')+'</span><span class="originAuthors">'+tr('Zach Gage i Kurt Bieg')+' <span aria-hidden="true">·</span> <span class="originMore">'+tr('Poznaj pierwowzór')+' ›</span></span>','originLink')+'</div>'+
  '<div class="tinyTools">'+actBtn('intro',emblem(5)+tr(' Jak grać'),'smallLink')+actBtn('setup',emblem(6)+tr(' Ustawienia'),'smallLink')+'</div>' + window.languagePicker() + '</section>';
  if(motion)ash();
  window.scrollTo(0,0)
+}
+function originPage(){
+ switchStage('origin');
+ journey.innerHTML='<section class="smallScene originScene">'+marked(tr('Karta z kroniki'))+
+ '<h1>'+tr('Początek w talii kart')+'</h1><p class="originByline">Scoundrel · 2011 · '+tr('Zach Gage i Kurt Bieg')+'</p>'+
+ '<p class="originLead">'+tr('W 2011 roku Zach Gage i Kurt Bieg opublikowali Scoundrel, jednoosobową grę o zejściu do lochu, do której wystarcza zwykła talia kart.')+'</p>'+
+ '<div class="originRules">'+[
+ ['♠ ♣',tr('44 karty i 20 zdrowia'),tr('Po odrzuceniu jokerów, czerwonych figur i czerwonych asów zostają 44 karty. Piki i trefle to potwory, karo to broń, a kiery to mikstury.')],
+ ['Ⅲ',tr('Trzy wybory w każdej komnacie'),tr('Odkrywasz cztery karty, rozpatrujesz trzy, a czwarta przechodzi dalej. Możesz ominąć komnatę, ale nie dwie z rzędu.')],
+ ['♦ ♥',tr('Każdy cios ma znaczenie'),tr('Broń zmniejsza otrzymane obrażenia, lecz kolejne trafiane nią potwory muszą mieć nie większą wartość niż poprzedni. Leczyć możesz się raz na komnatę. Przetrwaj do końca talii.')]
+ ].map(([symbol,title,body])=>'<article><span aria-hidden="true" class="originSymbol">'+symbol+'</span><div><h2>'+title+'</h2><p>'+body+'</p></div></article>').join('')+'</div>'+
+ '<h2 class="originChapter">'+tr('Od Scoundrel do Łotra z Lochu')+'</h2><p class="originAdaptation">'+tr('Klasyk czerpie z zasad pierwowzoru. Wyprawa rozwija je o własną historię, relikty, kupca i walkę z Czarnym Królem. To niezależny projekt inspirowany dziełem autorów Scoundrel.')+'</p>'+
+ '<a class="originSource" href="https://stfj.net/art/2011/Scoundrel.pdf" target="_blank" rel="noopener noreferrer">'+tr('Oryginalna instrukcja · 15 sierpnia 2011 (PDF)')+' ↗</a>'+
+ scrollBtn('home',tr('Powrót do wyboru trybu'))+'</section>';
+ window.scrollTo(0,0);
+ journey.querySelector('h1').setAttribute('tabindex','-1');
+ journey.querySelector('h1').focus({preventScroll:true})
 }
 function ash(){
  const a=$('ash'),ctx=a.getContext('2d');if(!ctx)return;
@@ -87,7 +105,7 @@ function enterExpedition(reset=false){
 function journeyKey(e){
  if(e.key==='Escape'){
   e.preventDefault();
-  if(gameMode==='home'){if(journey.classList.contains('setup'))journeyHome();else setupPage()}
+  if(gameMode==='home'){if(journey.classList.contains('setup')||journey.classList.contains('origin'))journeyHome();else setupPage()}
   else if(swapMode){swapMode=false;paintExpedition()}
   else questMenu();
   return
@@ -483,6 +501,7 @@ function questClick(e){
    case 'expedition':return enterExpedition();
    case 'classic':return startClassic();
    case 'setup':return setupPage();
+   case 'origin':return originPage();
    case 'home':return journeyHome();
    case 'intro':case 'guide':return questGuide();
    case 'sound':switchSound();setupPage();return;

@@ -242,3 +242,31 @@ body[data-place=cover] .stage{display:none}
 @media(max-width:760px){.localePicker{margin:.65rem auto 0}.localePicker select{min-height:42px}}
 html[lang=en] .selection h1{font-size:clamp(38px,min(7.1vw,12svh),164px)}
 @media(max-width:760px){html[lang=en] .selection h1{font-size:clamp(38px,11vw,65px)}}
+
+/* A small colophon on the cover, and a chronicle in the same visual language. */
+.originTeaser{width:min(95%,38em);margin:1.6svh auto 0;border-top:1px solid #79502b;padding-top:1.1svh}
+.originLink{display:flex;flex-direction:column;align-items:center;gap:.22em;margin:auto;min-height:44px;color:#d4b989;font:600 clamp(14px,2svh,20px)/1.2 var(--book);text-shadow:0 1px 5px #000;max-width:100%;padding:0 4px}
+.originLabel{color:var(--gold);letter-spacing:.045em}
+.originAuthors{color:#d4b989}
+.originMore{text-decoration:underline;text-underline-offset:.18em;color:#e5b967}
+.originLink:hover .originMore,.originSource:hover{color:#ffe5af}
+.originLink:focus-visible,.originSource:focus-visible{outline:2px solid #e8ad60;outline-offset:3px}
+.selection .tinyTools{margin:1.5svh 0 0}
+.originScene{width:min(91vw,760px);padding:3svh 0 max(2rem,4svh);text-align:left}
+.originScene>.eyebrow,.originScene>h1,.originScene>.originByline{text-align:center}
+.originScene h1{font-size:clamp(35px,6svh,62px)}
+.originScene .originByline{color:var(--gold);font:600 clamp(15px,2.4svh,21px)/1.25 var(--book);margin:.65em 0 1.3em}
+.originScene .originLead,.originScene .originAdaptation{font-size:clamp(16px,2.35svh,22px);line-height:1.35;color:#e6d3b1}
+.originRules{border-block:1px solid #79502b;margin:1.2em 0;padding:.1em 0}
+.originRules article{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:start;padding:1em .2em}
+.originRules article+article{border-top:1px solid #543619}
+.originRules h2,.originChapter{color:#ecc888;font:700 clamp(21px,3svh,29px)/1.15 var(--title);margin:0 0 .28em}
+.originRules p{font-size:clamp(16px,2.25svh,20px);line-height:1.32;margin:0;color:#d6bd98;text-wrap:pretty}
+.originSymbol{color:#d6a45e;font:600 24px/1.3 var(--book);text-align:center}
+.originSource{display:block;color:#e8bc78;font:600 16px/1.3 var(--book);text-decoration:underline;text-underline-offset:.18em;margin:1em 0;text-align:center;padding:8px 0}
+.originScene .qScroll{margin:1em auto 0;font-size:clamp(19px,3.2svh,32px)}
+@media(max-aspect-ratio:6/5){.originTeaser{margin:.65svh auto 0;padding-top:.45svh;width:min(88%,360px)}.originLink{font-size:14px;min-height:40px}.selection .tinyTools{margin:.4svh 0 0}.selection .eyebrow{margin-bottom:1.7svh}.selection .modeChoice{margin-bottom:1.15svh}.coverArt{height:clamp(240px,43dvh,75vw)}}
+@media(max-width:760px){.originScene{width:91vw;padding:1.4rem 0 2rem}.originRules article{grid-template-columns:45px 1fr;gap:8px}.originSymbol{font-size:19px}.originRules p,.originScene .originLead,.originScene .originAdaptation{font-size:16px;padding:0}.originScene .qScroll{font-size:19px}.originScene h1{font-size:40px}}
+@media(max-height:540px) and (orientation:landscape){.originTeaser{margin:.5svh auto 0;padding-top:.3svh}.originLink{font-size:13px;min-height:35px}.selection .tinyTools{margin:.2svh 0 0}.selection .eyebrow{margin-bottom:1svh}.selection .modeChoice{margin-bottom:1svh}.originScene{width:min(91vw,730px);padding:1rem 0}.originScene .qScroll{margin:1em auto}.originScene h1{font-size:36px}}
+
+.originTeaser{max-width:420px;border-top:0;background:linear-gradient(90deg,transparent,#79502b,transparent) top center/100% 1px no-repeat}.originRule{color:#dac29d;font-size:.95em}.originLink{gap:.15em}@media(max-aspect-ratio:6/5){.coverArt{height:clamp(225px,40dvh,71vw)}}

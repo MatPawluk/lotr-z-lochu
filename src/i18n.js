@@ -1,6 +1,23 @@
 
 (function(){
  const EN={
+  "Inspiracja: Scoundrel (2011)": "Inspired by Scoundrel (2011)",
+  "Zach Gage i Kurt Bieg": "Zach Gage & Kurt Bieg",
+  "Cztery karty. Trzy wybory. Jedno życie.": "Four cards. Three choices. One life.",
+  "Poznaj pierwowzór": "Discover the original",
+  "Karta z kroniki": "From the chronicles",
+  "Początek w talii kart": "It began with a deck",
+  "W 2011 roku Zach Gage i Kurt Bieg opublikowali Scoundrel, jednoosobową grę o zejściu do lochu, do której wystarcza zwykła talia kart.": "In 2011, Zach Gage and Kurt Bieg published Scoundrel, a solo dungeon-crawling game played with an ordinary deck of cards.",
+  "44 karty i 20 zdrowia": "44 cards and 20 health",
+  "Po odrzuceniu jokerów, czerwonych figur i czerwonych asów zostają 44 karty. Piki i trefle to potwory, karo to broń, a kiery to mikstury.": "Remove the jokers, red face cards and red aces to leave 44 cards. Spades and clubs are monsters, diamonds are weapons, and hearts are potions.",
+  "Trzy wybory w każdej komnacie": "Three choices in each room",
+  "Odkrywasz cztery karty, rozpatrujesz trzy, a czwarta przechodzi dalej. Możesz ominąć komnatę, ale nie dwie z rzędu.": "Reveal four cards, resolve three, and carry the fourth forward. You may skip a room, but never two in succession.",
+  "Każdy cios ma znaczenie": "Every blow matters",
+  "Broń zmniejsza otrzymane obrażenia, lecz kolejne trafiane nią potwory muszą mieć nie większą wartość niż poprzedni. Leczyć możesz się raz na komnatę. Przetrwaj do końca talii.": "Weapons reduce damage, but each subsequent monster slain with the same weapon must be no stronger than the last. You can heal once per room. Survive until the deck runs out.",
+  "Od Scoundrel do Łotra z Lochu": "From Scoundrel to Dungeon Rogue",
+  "Klasyk czerpie z zasad pierwowzoru. Wyprawa rozwija je o własną historię, relikty, kupca i walkę z Czarnym Królem. To niezależny projekt inspirowany dziełem autorów Scoundrel.": "Classic draws on the original rules. Expedition builds on them with its own story, relics, a merchant and a battle against the Black King. This is an independent project inspired by the creators of Scoundrel.",
+  "Oryginalna instrukcja · 15 sierpnia 2011 (PDF)": "Original rules · August 15, 2011 (PDF)",
+  "Powrót do wyboru trybu": "Return to mode selection",
   "Szczur z kanałów": "Sewer Rat",
   "Goblin złodziejaszek": "Goblin Thief",
   "Szkielet strażnik": "Skeleton Guard",
