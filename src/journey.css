@@ -279,3 +279,12 @@ html[lang=en] .selection h1{font-size:clamp(38px,min(7.1vw,12svh),164px)}
 .originTeaser{max-width:420px;border-top:0;background:linear-gradient(90deg,transparent,#79502b,transparent) top center/100% 1px no-repeat}.originRule{color:#dac29d;font-size:.95em}.originLink{gap:.15em}@media(max-aspect-ratio:6/5){.coverArt{height:clamp(225px,40dvh,71vw)}}
 
 .demoSubtitle{display:flex;flex-direction:column;align-items:center;gap:.22em}.demoMark{font:600 .64em/1.1 var(--ui);color:#e6ac58;letter-spacing:.13em;text-transform:uppercase}.demoDescription{white-space:normal}.finale .demoEnding{border-block:1px solid #79502b;padding:.75em 0;max-width:37em;color:#e3c18b;font-size:clamp(16px,2.2svh,22px);line-height:1.28;margin:1.25svh auto}.selection .modeChoice:has(.demoSubtitle){margin-bottom:1.8svh}@media(max-aspect-ratio:6/5){.selection .modeChoice:has(.demoSubtitle){margin-bottom:.8svh}.demoMark{font-size:.77em}}
+
+/* A labelled exit to the title screen, separate from fleeing a room. */
+.boardNavigation{display:flex;align-items:center;justify-content:flex-start;padding-inline:3.3%;margin:0 0 2px}
+.boardHome{min-height:34px;gap:.45em;font:600 clamp(14px,2.1svh,19px)/1.1 var(--book);color:#e5c290;text-shadow:0 1px 5px #000;white-space:nowrap;position:relative;padding:0 8px 0 0}
+.boardHome>span:first-child{font-size:1.75em;line-height:1;color:#e3ae63}
+.boardHome:hover,.boardHome:focus-visible{color:#ffe5af;text-decoration:underline;text-underline-offset:.2em}
+.boardHome:focus-visible{outline:1px dashed #e8ad60;outline-offset:2px}
+@media(max-width:760px){.boardNavigation{position:sticky;top:0;z-index:7;padding-inline:0;margin-bottom:1px;background:linear-gradient(180deg,#100f0e 0%,#100f0ef5 70%,#100f0e00)}.boardHome{min-height:40px;font-size:15px}}
+@media(max-height:540px) and (orientation:landscape){.boardHome{min-height:28px;font-size:13px}}

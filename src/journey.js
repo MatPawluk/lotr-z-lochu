@@ -38,20 +38,25 @@ function switchStage(which){
 }
 function journeyHome(){
  if(busy)return;
+ const returning=gameMode!=='home';
+ if(gameMode==='quest'&&quest)saveQuest();
+ if(gameMode==='classic')persist();
  cancel();swapMode=false;gameMode='home';switchStage('cover');
  const saved=quest&&!['dead','won'].includes(state().status);
  const chapter=saved?state().status==='shop'?tr('U kupca'):floors[state().floor]:'';
- const canResume=!r.training&&r.status==='active'&&r.dump().moves.length>0;
+ const canResume=!r.training&&r.status==='active'&&(r.dump().moves.length>0||!!get('campaign'));
+ const resumeTutorial=r.training&&(r.played.length>0||r.status==='trained');
  journey.innerHTML='<div class="coverArt"></div><canvas id="ash" aria-hidden="true"></canvas>'+
  tr('<section class="selection"><h1>Łotr z Lochu</h1>')+marked(tr('Wybierz tryb'))+
  '<div class="modeChoice'+(saved?' saved':'')+'">'+scrollBtn('expedition',saved?tr('Wznów wyprawę'):tr('Wyprawa'))+
  '<p class="demoSubtitle"><span class="demoMark">'+tr('Demo · Rozdział I')+'</span><span class="demoDescription">'+(saved?chapter+' · '+state().hp+tr(' / 20 zdrowia'):tr('Relikty, kupiec i Czarny Król'))+'</span></p></div>'+
- '<div class="modeChoice">'+actBtn('classic',tr('<span>Klasyczny</span>'),'qBones')+
+ '<div class="modeChoice">'+actBtn('classic',canResume?'<span>'+tr('Wznów klasyk')+'</span>':resumeTutorial?'<span>'+tr('Wznów samouczek')+'</span>':tr('<span>Klasyczny</span>'),'qBones')+
  '<p>'+(canResume?tr('Wznów · Komnata ')+num(r.roomNo)+' · '+r.hp+tr(' / 20 zdrowia'):tr('Jedna talia · 44 karty'))+'</p></div>'+
  '<div class="originTeaser">'+actBtn('origin','<span class="originLabel">'+tr('Inspiracja: Scoundrel (2011)')+'</span><span class="originRule">'+tr('Cztery karty. Trzy wybory. Jedno życie.')+'</span><span class="originAuthors">'+tr('Zach Gage i Kurt Bieg')+' <span aria-hidden="true">·</span> <span class="originMore">'+tr('Poznaj pierwowzór')+' ›</span></span>','originLink')+'</div>'+
  '<div class="tinyTools">'+actBtn('intro',emblem(5)+tr(' Jak grać'),'smallLink')+actBtn('setup',emblem(6)+tr(' Ustawienia'),'smallLink')+'</div>' + window.languagePicker() + '</section>';
  if(motion)ash();
- window.scrollTo(0,0)
+ window.scrollTo(0,0);
+ if(returning){const heading=journey.querySelector('h1');heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})}
 }
 function originPage(){
  switchStage('origin');
@@ -92,7 +97,7 @@ function startClassic(){
  cancel();gameMode='classic';switchStage('board');swapMode=false;
  buttons.forEach(b=>{b.dataset.print='';b.removeAttribute('title')});
  if(r.status==='won'||r.status==='dead')fresh(false);
- else{paint();persist();drawEntry();soundOf('deal')}
+ else{paint();persist();drawEntry();soundOf('deal');if(r.status==='trained')endPanel()}
  window.scrollTo(0,0)
 }
 function enterExpedition(reset=false){
@@ -130,7 +135,7 @@ function setupPage(){
  tr('<p>Każdy tryb zapisuje się osobno w tej przeglądarce.</p><p class="muted">1–4 · wybór karty &nbsp; F · ucieczka &nbsp; Esc · menu</p>')+
  window.languagePicker()+scrollBtn('home',tr('Wróć'))+'</section>'
 }
-function jumpLinks(label=tr('Wybór trybu')){
+function jumpLinks(label=tr('Menu główne')){
  return '<div class="qLinks">'+actBtn('home','‹ '+label,'smallLink')+
  '<div>'+actBtn('guide',emblem(5)+tr(' Zasady'),'smallLink')+actBtn('menu',emblem(6),'smallLink qGear',tr('aria-label="Menu gry"'))+'</div></div>'
 }
@@ -174,7 +179,7 @@ function finalPage(){
  '<h1>'+(won?tr('Cena korony'):tr('Loch zwycięża'))+'</h1><p class="voice">'+(won?tr('Złoto wystarczyło na dwa miejsca w łodzi. Brat zapytał, co ukradłem. „Jutro” — powiedziałem.'):s.room===13?tr('Czarnemu Królowi zostało ')+s.kingHP+tr(' pkt zdrowia.'):floors[s.floor]+tr(' · Komnata ')+num(s.room))+'</p>'+
  '<div class="endRelics">'+s.relics.map(i=>relicImage(i)).join('')+'</div><p>'+score+'</p>'+
  (won?'<p class="demoEnding">'+tr('Pierwszy rozdział dobiegł końca. Co czeka dalej w głębi lochu? Dziękujemy za grę w demo.')+'</p>':tr('<p class="muted">Ostatni cios · ')+s.last.event+' (−'+s.last.loss+')</p>')+
- scrollBtn('restart',tr('Zagraj ponownie'))+'<div class="tinyTools">'+actBtn('history',tr('Przebieg wyprawy'),'smallLink')+actBtn('home',tr('Wybór trybu'),'smallLink')+'</div></section>'
+ scrollBtn('restart',tr('Zagraj ponownie'))+'<div class="tinyTools">'+actBtn('history',tr('Przebieg wyprawy'),'smallLink')+actBtn('home',tr('Menu główne'),'smallLink')+'</div></section>'
 }
 function renderQuest(entry=false){
  const name=state().status;swapMode=false;
@@ -222,7 +227,7 @@ function questMenu(){
  const opt=(id,t,v='›')=>button(id,span(t)+span(v,'gold'),'opt');
  panel(tr('Łotr z Lochu'),tr('Wyprawa'),opt('qMotion',tr('Animacje'),motion?tr('Włączone'):tr('Ograniczone'))+
  opt('qAudio',tr('Dźwięk'),sound?tr('Włączony'):tr('Wyłączony'))+opt('qLearn',tr('Jak grać'))+
- opt('qLog',tr('Dziennik'))+opt('qNew',tr('Nowa wyprawa'))+opt('qHome',tr('Wybór trybu'))+
+ opt('qLog',tr('Dziennik'))+opt('qNew',tr('Nowa wyprawa'))+opt('qHome',tr('Menu główne'))+
  '<small class="tip">'+(storageWarning?tr('Nie udało się zapisać gry w przeglądarce.'):tr('Postęp obu trybów zapisuje się osobno.'))+'</small>',
  {qHome:journeyHome,qMotion:()=>{changeMotion();questMenu();$('qMotion').focus()},qAudio:()=>{switchSound();questMenu();$('qAudio').focus()},qLog:journalQuest,qLearn:questGuide,qNew:()=>{
    panel(tr('Nowa wyprawa'),tr('Zacząć od nowa?'),info(tr('Porzucisz obecną wyprawę i wylosujesz nowe relikty. Gra klasyczna zachowa swój zapis.'))+

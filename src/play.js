@@ -48,6 +48,7 @@ const buttons=Array.from({length:4},(_,i)=>{
  area.appendChild(btn);return btn
 });
 function settingsUI(){
+  $('boardHomeLabel').textContent=tr('Menu główne');
   torchRefresh();
   document.body.classList.toggle('calm',!motion);
   const a=$('audio');a.innerHTML=svg(sound?'vol':'mute');
@@ -339,7 +340,7 @@ function endPanel(){
   save('trained','yes');
   panel(tr('Samouczek ukończony'),tr('Droga wolna'),info(tr('Trzy karty zagrane. Została <b>Wiedźma z bagien</b>. W prawdziwej wyprawie ostatnia karta przechodzi do następnej komnaty. Obok niej pojawiają się trzy nowe.'))+
     info(manual?tr('Wrócisz do swojej wyprawy bez utraty postępów.'):tr('Zaczynasz z pełnym zdrowiem i losowym rozdaniem. Przetrwaj wszystkie 44 karty.'))+
-    button('begin',manual?tr('Wróć do gry'):tr('Rozpocznij wyprawę')),{begin:skip},'','door')
+    button('begin',manual?tr('Wróć do gry'):tr('Rozpocznij wyprawę'))+button('endHome',tr('Menu główne'),'minor'),{begin:skip,endHome:journeyHome},'','door')
  }else{
    const won=r.status==='won';
    const best=Math.max(Number(get('best','-9999')),r.score);
@@ -347,7 +348,7 @@ function endPanel(){
    panel(tr('Koniec wyprawy'),won?tr('Loch zdobyty'):tr('Loch zwycięża'),
      '<div class="scoreboard">'+line(44-r.remaining+'/44',tr('Karty'))+line(r.score,tr('Wynik'),'gold')+line(best,tr('Rekord'))+'</div>'+
      info((won?tr('Wychodzisz z lochu. '):lastDetail+' ')+(won?tr('Liczy się zdrowie na końcu wyprawy.'):tr('Od wyniku odejmujesz siłę potworów, które zostały w lochu.')))+
-     button('again',tr('Nowa wyprawa')),{again:()=>fresh()},tr('Zobacz planszę'),won?'crown':'hood')
+     button('again',tr('Nowa wyprawa'))+button('endHome',tr('Menu główne'),'minor'),{again:()=>fresh(),endHome:journeyHome},tr('Zobacz planszę'),won?'crown':'hood')
  }
 }
 function enterNewRoom(from){
@@ -441,7 +442,7 @@ function menu(){
  panel(tr('Łotr z Lochu'),tr('Menu gry'),opt('motion',tr('Animacje'),motion?tr('Włączone'):tr('Ograniczone'))+
  opt('speak',tr('Dźwięk'),sound?tr('Włączony'):tr('Wyłączony'))+
  opt('showlog',tr('Dziennik'),'›')+opt('training',r.training?tr('Powtórz od początku'):tr('Samouczek'),'›')+
- opt('newGame',start,'›')+opt('toModes',tr('Wybór trybu'),'›')+
+ opt('newGame',start,'›')+opt('toModes',tr('Menu główne'),'›')+
  tr('<small class="tip">1–4 · wybór karty &nbsp; F · ucieczka &nbsp; Esc · powrót</small>')+
  tr('<small>Mechanika na podstawie Scoundrel<br>Zacha Gage’a i Kurta Biega</small>'),
  {toModes:journeyHome,motion:()=>{motion=!motion;save('motion',+motion);settingsUI();makeLive();menu();$('motion').focus()},speak:()=>{switchSound();menu();$('speak').focus()},showlog:journal,training:replayTraining,newGame:()=>{if(r.training)skip();else restartPrompt()}},tr('Wróć do gry'))
@@ -458,6 +459,7 @@ function escapeAction(){
  panel(tr('Ucieczka'),tr('Opuścić komnatę?'),info(tr('Wszystkie cztery karty wrócą na spód talii. Kolejnej komnaty nie da się pominąć.'))+button('leave',tr('Ucieknij')),{leave:flee},tr('Zostań'), 'door')
 }
 $('audio').onclick=switchSound;
+$('boardHome').onclick=()=>journeyHome();
 $('settings').onclick=()=>gameMode==='quest'?questMenu():menu();
 $('escape').onclick=()=>gameMode==='quest'?questExit():escapeAction();
 $('weaponHelp').onclick=()=>gameMode==='quest'?questEquipment():gearInfo();
