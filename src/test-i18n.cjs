@@ -24,6 +24,7 @@ assert.equal(en.gameTranslate('Gołe ręce'),'Bare Hands');
 assert.equal(en.gameTranslate('Blok'),'Block');
 assert.equal(en.gameTranslate('Menu główne'),'Main menu');
 assert.equal(en.gameTranslate('Wznów klasyk'),'Resume Classic');
+assert.equal(en.gameTranslate('Nowa gra'),'New game');
 assert(en.languagePicker().includes('data-locale="auto" aria-pressed="true"'));
 assert(boot('pl-PL','en').languagePicker().includes('data-locale="en" aria-pressed="true"'));
 assert(!en.languagePicker().includes('<select'));

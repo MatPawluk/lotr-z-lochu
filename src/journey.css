@@ -288,3 +288,12 @@ html[lang=en] .selection h1{font-size:clamp(38px,min(7.1vw,12svh),164px)}
 .boardHome:focus-visible{outline:1px dashed #e8ad60;outline-offset:2px}
 @media(max-width:760px){.boardNavigation{position:sticky;top:0;z-index:7;padding-inline:0;margin-bottom:1px;background:linear-gradient(180deg,#100f0e 0%,#100f0ef5 70%,#100f0e00)}.boardHome{min-height:40px;font-size:15px}}
 @media(max-height:540px) and (orientation:landscape){.boardHome{min-height:28px;font-size:13px}}
+
+/* A secondary start-over choice next to each saved run, not another primary ribbon. */
+.modeStatus{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 .45em;line-height:1.13}
+.modeSeparator{color:#8e6636}
+.runRestart{display:inline-flex;align-items:center;min-height:30px;color:#edc782;text-decoration:underline;text-underline-offset:.2em;font:600 .85em/1.1 var(--book);white-space:nowrap;padding:0 3px;text-shadow:0 1px 5px #000}
+.runRestart:hover,.runRestart:focus-visible{color:#ffe5af}
+.runRestart:focus-visible{outline:1px dashed #e8ad60;outline-offset:2px}
+@media(max-width:760px){.runRestart{min-height:42px;font-size:15px}.modeStatus{column-gap:.32em}}
+@media(max-height:540px) and (orientation:landscape){.runRestart{min-height:26px;font-size:13px}}
