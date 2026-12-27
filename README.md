@@ -2,6 +2,8 @@
 
 **[Zagraj w przeglądarce](https://lotr-z-lochu.vercel.app/)**
 
+Na stronie Pawluk Studio opisałem, [jak przeniosłem jednoosobową karciankę ze stołu do przeglądarki](https://www.pawlukstudio.pl/realizacje/lotr-z-lochu/).
+
 Wybierz **Wyprawę** z reliktami, kupcem i Czarnym Królem lub **tryb klasyczny** z talią 44 kart. Możesz też pobrać `index.html` i otworzyć go offline. Gra zawiera wszystkie potrzebne grafiki i fonty.
 
 Przeglądarka zapisuje oba tryby osobno. Żeby kontynuować grę, wróć pod ten sam adres w tym samym profilu. Wersja offline i strona internetowa mają oddzielne zapisy.
